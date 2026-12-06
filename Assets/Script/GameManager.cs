@@ -19,7 +19,7 @@ public class GameManager : MonoBehaviour
     {
 
     }
-
+    
     // Update is called once per frame
     void Update()
     {
@@ -52,7 +52,7 @@ public class GameManager : MonoBehaviour
                 Debug.LogError("l'animation n'est pas assignée");
             }
         }
-        //if all keys are enabled -> fade black, enable the circle picture in red -> success
+
     }
 
 
