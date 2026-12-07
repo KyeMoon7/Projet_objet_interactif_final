@@ -34,7 +34,7 @@ public class OscProcess : MonoBehaviour
     {
         oscReceiver.Bind("/enc/rot", TraiterMessagePot);
         oscReceiver.Bind("/valider", TraiterMessageBut0);
-        oscReceiver.Bind("/joystick", TraiterMessageJoystick);
+        /*oscReceiver.Bind("/joystick", TraiterMessageJoystick);*/
     }
 
     // Update is called once per frame
@@ -74,25 +74,35 @@ public class OscProcess : MonoBehaviour
 
     void TraiterMessagePot(OSCMessage message)
     {
-
+        
         /// Validez qu’il y a bien le nombre attendu d’arguments (1 dans l’exemple) :
         if (message.Values.Count != 1)
         {
             Debug.Log("Le message " + message.Address + " n’a pas le bon nombre d’arguments");
             return; // Quitte la fonction sans exécuter la suite
         }
-
         // Vérifiez que l’argument est du type attendu (`int` dans l’exemple) :
         if (message.Values[0].Type != OSCValueType.Int)
         {
             Debug.Log("Le premier argument du message " + message.Address + "n’est pas un entier");
             return; // Quitte la fonction sans exécuter la suite
         }
+
+
         int valeur = message.Values[0].IntValue;
         float ajustee = (
            ((float)valeur - betaInMin) / (betaInMax - betaInMin) * (betaOutMax - betaOutMin) + betaOutMin
-       );
+        );
 
+        if (ajustee < 0)
+        {
+            Debug.Log("Position Négative");
+        }
+
+        if (ajustee > 0)
+        {
+            Debug.Log("Position Positive");
+        }
     }
 
     void TraiterMessageBut0(OSCMessage message)
@@ -128,7 +138,7 @@ public class OscProcess : MonoBehaviour
             Debug.Log("You have clicked the button!");
         }
     }
-    void TraiterMessageJoystick(OSCMessage message)
+   /* void TraiterMessageJoystick(OSCMessage message)
     {
 
         // Logs the full address and values (e.g., /joystick/x : Float(0.54))
@@ -147,5 +157,5 @@ public class OscProcess : MonoBehaviour
             // float y = message.Values[1].FloatValue;
             // Debug.Log($"Joystick XY: ({x}, {y})");
         }
-    }
+    }*/
 }
