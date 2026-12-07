@@ -15,11 +15,13 @@ public class OscProcess : MonoBehaviour
     public OSCReceiver oscReceiver;
     public OSCTransmitter oscTransmitter;
 
-    public Button butV;
-    public GameObject keyOne;
-    public Camera cam;
 
 
+
+    public float speed = 5f;
+    public float deadZone = 0.1f;
+
+    float joyX, joyY;
 
 
 
@@ -34,7 +36,7 @@ public class OscProcess : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        oscReceiver.Bind("/enc/rot", TraiterMessagePot);
+       /* oscReceiver.Bind("/enc/rot", TraiterMessagePot);*/
         oscReceiver.Bind("/valider", TraiterMessageBut0);
         oscReceiver.Bind("/joy/x", TraiterMessageJoystickX);
         oscReceiver.Bind("/joy/y", TraiterMessageJoystickY);
@@ -55,8 +57,27 @@ public class OscProcess : MonoBehaviour
              oscMessage.AddValue(OSCValue.Int(0));
              oscTransmitter.Send(oscMessage);
          }*/
+        curseur.MoveX(joyX * speed * Time.deltaTime);
+        curseur.MoveY(joyY * speed * Time.deltaTime);
     }
 
+    float Normalize(int v)
+    {
+        float n = ((float)v - betaInMin) / (betaInMax - betaInMin) * 2f - 1f; // -1..1
+        return Mathf.Abs(n) < deadZone ? 0f : n;
+    }
+
+    void TraiterMessageJoystickX(OSCMessage message)
+    {
+        if (message.Values.Count != 1 || message.Values[0].Type != OSCValueType.Int) return;
+        joyX = Normalize(message.Values[0].IntValue);
+    }
+
+    void TraiterMessageJoystickY(OSCMessage message)
+    {
+        if (message.Values.Count != 1 || message.Values[0].Type != OSCValueType.Int) return;
+        joyY = Normalize(message.Values[0].IntValue);
+    }
     public void OnMouseOver()
     {
         var oscMessage = new OSCMessage("/lumiere");
@@ -75,7 +96,7 @@ public class OscProcess : MonoBehaviour
         Debug.Log("Mouse is no longer on GameObject.");
     }
 
-    void TraiterMessagePot(OSCMessage message)
+   /* void TraiterMessagePot(OSCMessage message)
     {
 
         /// Validez qu’il y a bien le nombre attendu d’arguments (1 dans l’exemple) :
@@ -106,7 +127,7 @@ public class OscProcess : MonoBehaviour
         {
             Debug.Log("Position Positive");
         }
-    }
+    }*/
 
     void TraiterMessageBut0(OSCMessage message)
     {
@@ -141,60 +162,8 @@ public class OscProcess : MonoBehaviour
             Debug.Log("You have clicked the button!");
         }
     }
-    void TraiterMessageJoystickX(OSCMessage message)
-    {
-
-         if (message.Values.Count != 1)
-        {
-            Debug.Log("Le message " + message.Address + " n’a pas le bon nombre d’arguments");
-            return; // Quitte la fonction sans exécuter la suite
-        }
-
-        // Vérifiez que l’argument est du type attendu (`int` dans l’exemple) :
-        if (message.Values[0].Type != OSCValueType.Int)
-        {
-            Debug.Log("Le premier argument du message " + message.Address + "n’est pas un entier");
-            return; // Quitte la fonction sans exécuter la suite
-        }
-
-        int valeur = message.Values[0].IntValue;
-        float ajustee = (
-            ((float)valeur - betaInMin) / (betaInMax - betaInMin) * (betaOutMax - betaOutMin) + betaOutMin
-        );
 
 
-        curseur.MoveX(ajustee);
 
-
-        
-    }
-
-    void TraiterMessageJoystickY(OSCMessage message)
-    {
-
-         if (message.Values.Count != 1)
-        {
-            Debug.Log("Le message " + message.Address + " n’a pas le bon nombre d’arguments");
-            return; // Quitte la fonction sans exécuter la suite
-        }
-
-        // Vérifiez que l’argument est du type attendu (`int` dans l’exemple) :
-        if (message.Values[0].Type != OSCValueType.Int)
-        {
-            Debug.Log("Le premier argument du message " + message.Address + "n’est pas un entier");
-            return; // Quitte la fonction sans exécuter la suite
-        }
-
-        int valeur = message.Values[0].IntValue;
-        float ajustee = (
-            ((float)valeur - betaInMin) / (betaInMax - betaInMin) * (betaOutMax - betaOutMin) + betaOutMin
-        );
-
-
-        curseur.MoveY(ajustee);
-
-
-        
-    }
 }
 
