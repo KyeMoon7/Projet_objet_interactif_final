@@ -16,7 +16,7 @@ public class OscProcess : MonoBehaviour
     public Button butV;
     public GameObject keyOne;
     public Camera cam;
-    
+
 
 
 
@@ -34,8 +34,7 @@ public class OscProcess : MonoBehaviour
     {
         oscReceiver.Bind("/enc/rot", TraiterMessagePot);
         oscReceiver.Bind("/valider", TraiterMessageBut0);
-        oscReceiver.Bind("/joystick/x", TraiterMessageJoystickX);
-        
+        oscReceiver.Bind("/joystick", TraiterMessageJoystick);
     }
 
     // Update is called once per frame
@@ -75,25 +74,25 @@ public class OscProcess : MonoBehaviour
 
     void TraiterMessagePot(OSCMessage message)
     {
-        
-        /// Validez qu’il y a bien le nombre attendu d’arguments (1 dans l’exemple) :
-         if (message.Values.Count != 1)
-         {
-             Debug.Log("Le message " + message.Address + " n’a pas le bon nombre d’arguments");
-             return; // Quitte la fonction sans exécuter la suite
-         }
 
-         // Vérifiez que l’argument est du type attendu (`int` dans l’exemple) :
-         if (message.Values[0].Type != OSCValueType.Int)
-         {
-             Debug.Log("Le premier argument du message " + message.Address + "n’est pas un entier");
-             return; // Quitte la fonction sans exécuter la suite
-         }
-         int valeur = message.Values[0].IntValue;
-         float ajustee = (
-            ((float)valeur - betaInMin) / (betaInMax - betaInMin) * (betaOutMax - betaOutMin) + betaOutMin
-        );
-        
+        /// Validez qu’il y a bien le nombre attendu d’arguments (1 dans l’exemple) :
+        if (message.Values.Count != 1)
+        {
+            Debug.Log("Le message " + message.Address + " n’a pas le bon nombre d’arguments");
+            return; // Quitte la fonction sans exécuter la suite
+        }
+
+        // Vérifiez que l’argument est du type attendu (`int` dans l’exemple) :
+        if (message.Values[0].Type != OSCValueType.Int)
+        {
+            Debug.Log("Le premier argument du message " + message.Address + "n’est pas un entier");
+            return; // Quitte la fonction sans exécuter la suite
+        }
+        int valeur = message.Values[0].IntValue;
+        float ajustee = (
+           ((float)valeur - betaInMin) / (betaInMax - betaInMin) * (betaOutMax - betaOutMin) + betaOutMin
+       );
+
     }
 
     void TraiterMessageBut0(OSCMessage message)
@@ -124,16 +123,29 @@ public class OscProcess : MonoBehaviour
         // Debug.Log("Reçu : " + message.Address + " " + valeur);
 
         // TRAITER LA VALEUR ICI !
-       /* if (valeur == 1 && )
+        if (valeur == 1)
         {
-            OnMouseExit();
-        }*/
+            Debug.Log("You have clicked the button!");
+        }
     }
-
-    void TraiterMessageJoystickX(OSCMessage message)
+    void TraiterMessageJoystick(OSCMessage message)
     {
-        Debug.Log(message);
+
+        // Logs the full address and values (e.g., /joystick/x : Float(0.54))
+        Debug.Log($"[OSC Received] Address: {message.Address} | Values: {message}");
+
+        // Optional: Extract specific float values (common for joystick X/Y axes)
+        if (message.ToFloat(out float singleAxis))
+        {
+            // Un-comment if your joystick sends X and Y on separate addresses
+            // Debug.Log($"Axis Value: {singleAxis}");
+        }
+        else if (message.Values.Count >= 2)
+        {
+            // Un-comment if your joystick sends X and Y together in one message
+            // float x = message.Values[0].FloatValue;
+            // float y = message.Values[1].FloatValue;
+            // Debug.Log($"Joystick XY: ({x}, {y})");
+        }
     }
-
-
 }
