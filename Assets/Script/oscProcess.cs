@@ -159,3 +159,121 @@ public class OscProcess : MonoBehaviour
         }
     }*/
 }
+
+//code Yasser
+/*using UnityEngine;
+using UnityEngine.UI;
+using extOSC;
+
+public class OscProcess : MonoBehaviour
+{
+    public OSCReceiver oscReceiver;
+    public OSCTransmitter oscTransmitter;
+
+    public RectTransform loupe;
+    public RectTransform salle;
+    public RectTransform canvas;
+    public Button[] boutons;
+
+    public float vitesse = 300f;
+    public float zoom = 1f;
+
+    int valeurX = 128;
+    int valeurY = 128;
+    int ancienneLumiere = -1;
+    Button boutonSurvole;
+
+    void Start()
+    {
+        oscReceiver.Bind("/joystick/x", TraiterX);
+        oscReceiver.Bind("/joystick/y", TraiterY);
+        oscReceiver.Bind("/enc/rot", TraiterZoom);
+        oscReceiver.Bind("/valider", TraiterBouton);
+    }
+
+    void TraiterX(OSCMessage message)
+    {
+        valeurX = message.Values[0].IntValue;
+    }
+
+    void TraiterY(OSCMessage message)
+    {
+        valeurY = message.Values[0].IntValue;
+    }
+
+    void TraiterZoom(OSCMessage message)
+    {
+        // Modifier le zoom de la salle
+        int valeur = message.Values[0].IntValue;
+        zoom = Mathf.Clamp(zoom + valeur * 0.05f, 1f, 3f);
+        salle.localScale = new Vector3(zoom, zoom, 1f);
+    }
+
+    void TraiterBouton(OSCMessage message)
+    {
+        // Valider le symbole sous la loupe
+        if (message.Values[0].IntValue == 1)
+        {
+            ChercherSymbole();
+            if (boutonSurvole != null)
+            {
+                boutonSurvole.onClick.Invoke();
+                ChercherSymbole();
+            }
+        }
+    }
+
+    void Update()
+    {
+        // Calculer la direction du joystick
+        float x = (valeurX - 128f) / 128f;
+        float y = (valeurY - 128f) / 128f;
+
+        if (Mathf.Abs(x) < 0.15f) x = 0;
+        if (Mathf.Abs(y) < 0.15f) y = 0;
+
+        // Déplacer la loupe sans sortir de l'écran
+        Vector2 position = loupe.anchoredPosition;
+        position += new Vector2(x, -y) * vitesse * Time.deltaTime;
+        position.x = Mathf.Clamp(position.x, -canvas.rect.width / 2, canvas.rect.width / 2);
+        position.y = Mathf.Clamp(position.y, -canvas.rect.height / 2, canvas.rect.height / 2);
+        loupe.anchoredPosition = position;
+
+        ChercherSymbole();
+        if (System.Array.TrueForAll(boutons, b => !b.gameObject.activeInHierarchy))
+            loupe.gameObject.SetActive(false);
+    }
+
+    void ChercherSymbole()
+    {
+        // Vérifier si le centre de la loupe touche un bouton
+        boutonSurvole = null;
+        Vector2 position = RectTransformUtility.WorldToScreenPoint(null, loupe.position);
+
+        foreach (Button bouton in boutons)
+        {
+            if (bouton == null || !bouton.isActiveAndEnabled || !bouton.interactable)
+                continue;
+
+            if (RectTransformUtility.RectangleContainsScreenPoint(
+                (RectTransform)bouton.transform, position, null))
+            {
+                boutonSurvole = bouton;
+                break;
+            }
+        }
+
+        // Allumer la DEL si un symbole est détecté
+        int lumiere = 0;
+        if (boutonSurvole != null) lumiere = 1;
+
+        if (lumiere != ancienneLumiere)
+        {
+            var oscMessage = new OSCMessage("/lumiere");
+            oscMessage.AddValue(OSCValue.Int(lumiere));
+            oscTransmitter.Send(oscMessage);
+            ancienneLumiere = lumiere;
+        }
+    }
+}
+*/
