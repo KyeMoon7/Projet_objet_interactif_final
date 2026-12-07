@@ -814,7 +814,7 @@ PlayerSettings:
   hmiLogStartupTiming: 0
   hmiCpuConfiguration: 
   apiCompatibilityLevel: 3
-  activeInputHandler: 0
+  activeInputHandler: 2
   windowsGamepadBackendHint: 0
   cloudProjectId: f3afd12c-53d4-455b-b9ca-357e3184e0f4
   framebufferDepthMemorylessMode: 0
