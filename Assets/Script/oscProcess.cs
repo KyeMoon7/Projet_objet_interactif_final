@@ -37,6 +37,7 @@ public class OscProcess : MonoBehaviour
         oscReceiver.Bind("/enc/rot", TraiterMessagePot);
         oscReceiver.Bind("/valider", TraiterMessageBut0);
         oscReceiver.Bind("/joy/x", TraiterMessageJoystickX);
+        oscReceiver.Bind("/joy/y", TraiterMessageJoystickY);
     }
 
     // Update is called once per frame
@@ -163,6 +164,34 @@ public class OscProcess : MonoBehaviour
 
 
         curseur.MoveX(ajustee);
+
+
+        
+    }
+
+    void TraiterMessageJoystickY(OSCMessage message)
+    {
+
+         if (message.Values.Count != 1)
+        {
+            Debug.Log("Le message " + message.Address + " n’a pas le bon nombre d’arguments");
+            return; // Quitte la fonction sans exécuter la suite
+        }
+
+        // Vérifiez que l’argument est du type attendu (`int` dans l’exemple) :
+        if (message.Values[0].Type != OSCValueType.Int)
+        {
+            Debug.Log("Le premier argument du message " + message.Address + "n’est pas un entier");
+            return; // Quitte la fonction sans exécuter la suite
+        }
+
+        int valeur = message.Values[0].IntValue;
+        float ajustee = (
+            ((float)valeur - betaInMin) / (betaInMax - betaInMin) * (betaOutMax - betaOutMin) + betaOutMin
+        );
+
+
+        curseur.MoveY(ajustee);
 
 
         

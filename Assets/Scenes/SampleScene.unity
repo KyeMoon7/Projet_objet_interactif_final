@@ -922,6 +922,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   gameManager: {fileID: 1569149382}
+  curseur: {fileID: 2124308070}
   oscReceiver: {fileID: 609595844}
   oscTransmitter: {fileID: 609595843}
   butV: {fileID: 919083992}
