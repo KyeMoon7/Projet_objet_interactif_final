@@ -5,11 +5,13 @@ using extOSC;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using Unity.VisualScripting;
+using Unity.Collections;
 
 public class OscProcess : MonoBehaviour
 {
 
     public GameManager gameManager;
+    public Curseur curseur;
     public OSCReceiver oscReceiver;
     public OSCTransmitter oscTransmitter;
 
@@ -34,7 +36,7 @@ public class OscProcess : MonoBehaviour
     {
         oscReceiver.Bind("/enc/rot", TraiterMessagePot);
         oscReceiver.Bind("/valider", TraiterMessageBut0);
-        /*oscReceiver.Bind("/joystick", TraiterMessageJoystick);*/
+        oscReceiver.Bind("/joy/x", TraiterMessageJoystickX);
     }
 
     // Update is called once per frame
@@ -74,7 +76,7 @@ public class OscProcess : MonoBehaviour
 
     void TraiterMessagePot(OSCMessage message)
     {
-        
+
         /// Validez qu’il y a bien le nombre attendu d’arguments (1 dans l’exemple) :
         if (message.Values.Count != 1)
         {
@@ -138,26 +140,33 @@ public class OscProcess : MonoBehaviour
             Debug.Log("You have clicked the button!");
         }
     }
-   /* void TraiterMessageJoystick(OSCMessage message)
+    void TraiterMessageJoystickX(OSCMessage message)
     {
 
-        // Logs the full address and values (e.g., /joystick/x : Float(0.54))
-        Debug.Log($"[OSC Received] Address: {message.Address} | Values: {message}");
+         if (message.Values.Count != 1)
+        {
+            Debug.Log("Le message " + message.Address + " n’a pas le bon nombre d’arguments");
+            return; // Quitte la fonction sans exécuter la suite
+        }
 
-        // Optional: Extract specific float values (common for joystick X/Y axes)
-        if (message.ToFloat(out float singleAxis))
+        // Vérifiez que l’argument est du type attendu (`int` dans l’exemple) :
+        if (message.Values[0].Type != OSCValueType.Int)
         {
-            // Un-comment if your joystick sends X and Y on separate addresses
-            // Debug.Log($"Axis Value: {singleAxis}");
+            Debug.Log("Le premier argument du message " + message.Address + "n’est pas un entier");
+            return; // Quitte la fonction sans exécuter la suite
         }
-        else if (message.Values.Count >= 2)
-        {
-            // Un-comment if your joystick sends X and Y together in one message
-            // float x = message.Values[0].FloatValue;
-            // float y = message.Values[1].FloatValue;
-            // Debug.Log($"Joystick XY: ({x}, {y})");
-        }
-    }*/
+
+        int valeur = message.Values[0].IntValue;
+        float ajustee = (
+            ((float)valeur - betaInMin) / (betaInMax - betaInMin) * (betaOutMax - betaOutMin) + betaOutMin
+        );
+
+
+        curseur.MoveX(ajustee);
+
+
+        
+    }
 }
 
 //code Yasser

@@ -11,7 +11,20 @@ public class GameManager : MonoBehaviour
     bool animationPlayed = false;
 
     public string animationTriggerName = "animate";
-    private GameObject MainCamera;
+    public float moveSpeed = 0.1f;
+
+
+    [SerializeField]
+    Curseur curseur;
+
+
+    protected virtual void FixedUpdate()
+    {
+        if (Input.GetKey(KeyCode.RightArrow)) curseur.MoveX(1 * moveSpeed);
+        if (Input.GetKey(KeyCode.LeftArrow)) curseur.MoveX(-1 * moveSpeed);
+        if (Input.GetKey(KeyCode.UpArrow)) curseur.MoveY(1 * moveSpeed);
+        if (Input.GetKey(KeyCode.DownArrow)) curseur.MoveY(-1 * moveSpeed);
+    }
 
 
     // Start is called before the first frame update
@@ -19,7 +32,7 @@ public class GameManager : MonoBehaviour
     {
 
     }
-    
+
     // Update is called once per frame
     void Update()
     {
@@ -54,6 +67,7 @@ public class GameManager : MonoBehaviour
         }
 
     }
+
 
 
 

@@ -21,17 +21,9 @@ public class ZoneCurseur : MonoBehaviour
 /*
 using UnityEngine;
 
+
+
 public class ZoneCurseurExemple : ZoneCurseur
-{
-    [SerializeField] private GameObject target;
-
-    public override void OnTriggered(Curseur cursor)
-    {
-        if (target != null) target.SetActive(!target.activeSelf);
-    }
-}
-
-public class HighlightZone : ZoneCurseur
 {
     private SpriteRenderer _renderer;
     private Color _original;
@@ -42,8 +34,18 @@ public class HighlightZone : ZoneCurseur
         if (_renderer != null) _original = _renderer.color;
     }
 
-    public override void OnCursorEnter(Curseur cursor) => _renderer.color = Color.yellow;
-    public override void OnCursorExit(Curseur cursor)  => _renderer.color = _original;
+    public override void OnCurseurEnter(Curseur cursor)
+    {
+         _renderer.color = Color.yellow;
+    }
+    public override void OnCurseurExit(Curseur cursor)  {
+         _renderer.color = _original;
+    } 
+
+    public override void OnCurseurTrigger(Curseur cursor)
+    {
+        gameObject.SetActive(false);
+    }
 }
 */
 
@@ -52,20 +54,19 @@ public class HighlightZone : ZoneCurseur
 // CLASSE POUR LE CURSEUR
 public class Curseur : MonoBehaviour
 {
-
-    Collider2D collider2D;
-    
+   
+    Collider2D col;
 
     void Awake()
     {
-        collider2D = GetComponent<Collider2D>();
+        col = GetComponent<Collider2D>();
     }
 
     /// <summary>Move the cursor horizontally by a delta (e.g. from mouse dx or OSC value).</summary>
     public void MoveX(float deltaX)
     {
         Vector3 p = transform.position;
-        p.x += deltaX;
+        p.x += deltaX ;
         transform.position = p;
     }
 
@@ -73,7 +74,7 @@ public class Curseur : MonoBehaviour
     public void MoveY(float deltaY)
     {
         Vector3 p = transform.position;
-        p.y += deltaY;
+        p.y += deltaY ;
         transform.position = p;
     }
 
@@ -83,19 +84,14 @@ public class Curseur : MonoBehaviour
     /// </summary>
     public void Trigger()
     {
-        ContactFilter2D filter = new ContactFilter2D();
-        filter.NoFilter();
-
         Collider2D[] colliders = new Collider2D[16];
-
-        int count = collider2D.OverlapCollider(filter, colliders);
-
-        for (int i = 0; i < count; i++)
+        int count = col.OverlapCollider(new ContactFilter2D().NoFilter(), colliders);
+        
+         for (int i = 0; i < count; i++)
         {
             ZoneCurseur zone = colliders[i].GetComponentInParent<ZoneCurseur>();
-            if (zone != null)
-            {
-                zone.OnCurseurTrigger(this);
+            if (zone != null) {
+                zone.OnCurseurTrigger(this);   // newly entered
             }
         }
     }
@@ -104,7 +100,7 @@ public class Curseur : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D other)
     {
         ZoneCurseur zone = other.GetComponentInParent<ZoneCurseur>();
-        if (zone != null)
+        if (zone != null )
         {
             zone.OnCurseurEnter(this);
         }
@@ -113,7 +109,7 @@ public class Curseur : MonoBehaviour
     private void OnTriggerExit2D(Collider2D other)
     {
         ZoneCurseur zone = other.GetComponentInParent<ZoneCurseur>();
-        if (zone != null)
+        if (zone != null )
         {
             zone.OnCurseurExit(this);
         }

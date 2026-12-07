@@ -1,5 +1,5 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
+
 
 public class InputCurseur : MonoBehaviour
 {
@@ -13,21 +13,16 @@ public class InputCurseur : MonoBehaviour
 
     protected virtual void FixedUpdate()
     {
-        var kb = Keyboard.current;
-        if (kb == null) return;   // no keyboard connected
-
-        if (kb[Key.RightArrow].isPressed) curseur.MoveX(1 * moveSpeed);
-        if (kb[Key.LeftArrow].isPressed) curseur.MoveX(-1 * moveSpeed);
-        if (kb[Key.UpArrow].isPressed) curseur.MoveY(1 * moveSpeed);
-        if (kb[Key.DownArrow].isPressed) curseur.MoveY(-1 * moveSpeed);
+        if (Input.GetKey(KeyCode.RightArrow)) curseur.MoveX(1 * moveSpeed);
+        if (Input.GetKey(KeyCode.LeftArrow)) curseur.MoveX(-1 * moveSpeed);
+        if (Input.GetKey(KeyCode.UpArrow)) curseur.MoveY(1 * moveSpeed);
+        if (Input.GetKey(KeyCode.DownArrow)) curseur.MoveY(-1 * moveSpeed);
     }
 
     protected virtual void Update()
     {
-        var kb = Keyboard.current;
-        if (kb == null) return;   // no keyboard connected
 
-        if (kb[Key.Space].wasPressedThisFrame)
+        if (Input.GetKeyDown(KeyCode.Space))
         {
             curseur.Trigger();
         }
