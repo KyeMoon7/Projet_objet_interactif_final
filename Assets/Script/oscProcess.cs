@@ -10,7 +10,6 @@ using System.Linq;
 
 public class OscProcess : MonoBehaviour
 {
-    public Try x;
     public GameManager gameManager;
     public Curseur curseur;
     public OSCReceiver oscReceiver;
@@ -156,7 +155,7 @@ public class OscProcess : MonoBehaviour
         if (valeur == 1)
         {
             Debug.Log("you clicked!");
-            x.ClickAt(curseur.transform.localPosition.x, curseur.transform.localPosition.y); // not sure yet if it works or how to make it work
+           // Try.ClickAt(curseur.transform.localPosition.x, curseur.transform.localPosition.y); // not sure yet if it works or how to make it work
         }
     }
 
