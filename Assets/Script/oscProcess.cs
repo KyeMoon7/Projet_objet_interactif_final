@@ -59,8 +59,8 @@ public class OscProcess : MonoBehaviour
              oscMessage.AddValue(OSCValue.Int(0));
              oscTransmitter.Send(oscMessage);
          }*/
-        curseur.MoveX(joyX * speed * Time.deltaTime);
-        curseur.MoveY(joyY * speed * Time.deltaTime);
+        //curseur.MoveX(joyX * speed * Time.deltaTime);
+        //curseur.MoveY(joyY * speed * Time.deltaTime);
 
     }
 
@@ -73,13 +73,15 @@ public class OscProcess : MonoBehaviour
     void TraiterMessageJoystickX(OSCMessage message)
     {
         if (message.Values.Count != 1 || message.Values[0].Type != OSCValueType.Int) return;
-        joyX = Normalize(message.Values[0].IntValue);
+        curseur.MoveX(Normalize(message.Values[0].IntValue));
+        //joyX = Normalize(message.Values[0].IntValue);
     }
 
     void TraiterMessageJoystickY(OSCMessage message)
     {
         if (message.Values.Count != 1 || message.Values[0].Type != OSCValueType.Int) return;
-        joyY = Normalize(message.Values[0].IntValue);
+        curseur.MoveY(Normalize(message.Values[0].IntValue));
+        //joyY = Normalize(message.Values[0].IntValue);
     }
     public void OnMouseOver()
     {
@@ -155,7 +157,8 @@ public class OscProcess : MonoBehaviour
         if (valeur == 1)
         {
             Debug.Log("you clicked!");
-            x.ClickAt(curseur.transform.localPosition.x, curseur.transform.localPosition.y); // not sure yet if it works or how to make it work
+            curseur.Trigger();
+            //x.ClickAt(curseur.transform.localPosition.x, curseur.transform.localPosition.y); // not sure yet if it works or how to make it work
         }
     }
 

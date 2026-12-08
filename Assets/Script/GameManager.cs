@@ -24,6 +24,7 @@ public class GameManager : MonoBehaviour
         if (Input.GetKey(KeyCode.LeftArrow)) curseur.MoveX(-1 * moveSpeed);
         if (Input.GetKey(KeyCode.UpArrow)) curseur.MoveY(1 * moveSpeed);
         if (Input.GetKey(KeyCode.DownArrow)) curseur.MoveY(-1 * moveSpeed);
+        if ( Input.GetKey(KeyCode.Space)) curseur.Trigger();
     }
 
 
@@ -37,20 +38,20 @@ public class GameManager : MonoBehaviour
     void Update()
     {
 
-        bool allEnabled = true;
+        bool allDisableEnabled = true;
 
         foreach (GameObject obj in objectsToCheck)
         {
-            if (obj == null || !obj.activeInHierarchy)
+            if (obj == null || obj.activeInHierarchy)
             {
-                allEnabled = false;
+                allDisableEnabled = false;
 
                 break;
 
             }
         }
 
-        if (allEnabled && !animationPlayed)
+        if (allDisableEnabled && !animationPlayed)
         {
             Debug.Log("Got to animate!");
             if (animator != null)
