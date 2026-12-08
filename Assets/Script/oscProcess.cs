@@ -15,7 +15,7 @@ public class OscProcess : MonoBehaviour
     public OSCReceiver oscReceiver;
     public OSCTransmitter oscTransmitter;
 
-
+    public static Try x;
 
 
     public float speed = 5f;
@@ -155,7 +155,7 @@ public class OscProcess : MonoBehaviour
         if (valeur == 1)
         {
             Debug.Log("you clicked!");
-           // Try.ClickAt(curseur.transform.localPosition.x, curseur.transform.localPosition.y); // not sure yet if it works or how to make it work
+            x.ClickAt(curseur.transform.localPosition.x, curseur.transform.localPosition.y); // not sure yet if it works or how to make it work
         }
     }
 
