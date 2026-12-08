@@ -921,13 +921,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed9641bdeb679c34fb585a1d94deb2a3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  x: {fileID: 0}
   gameManager: {fileID: 1569149382}
   curseur: {fileID: 2124308070}
   oscReceiver: {fileID: 609595844}
   oscTransmitter: {fileID: 609595843}
-  butV: {fileID: 919083992}
-  keyOne: {fileID: 2005344986}
-  cam: {fileID: 519420031}
+  speed: 5
+  deadZone: 0.1
   betaInMin: 0
   betaInMax: 1023
   betaOutMin: 0

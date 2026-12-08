@@ -6,10 +6,11 @@ using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using Unity.VisualScripting;
 using Unity.Collections;
+using System.Linq;
 
 public class OscProcess : MonoBehaviour
 {
-
+    public Try x;
     public GameManager gameManager;
     public Curseur curseur;
     public OSCReceiver oscReceiver;
@@ -36,10 +37,12 @@ public class OscProcess : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-       /* oscReceiver.Bind("/enc/rot", TraiterMessagePot);*/
+        oscReceiver.Bind("/enc/rot", TraiterMessagePot);
         oscReceiver.Bind("/valider", TraiterMessageBut0);
         oscReceiver.Bind("/joy/x", TraiterMessageJoystickX);
         oscReceiver.Bind("/joy/y", TraiterMessageJoystickY);
+
+
     }
 
     // Update is called once per frame
@@ -59,6 +62,7 @@ public class OscProcess : MonoBehaviour
          }*/
         curseur.MoveX(joyX * speed * Time.deltaTime);
         curseur.MoveY(joyY * speed * Time.deltaTime);
+
     }
 
     float Normalize(int v)
@@ -96,7 +100,7 @@ public class OscProcess : MonoBehaviour
         Debug.Log("Mouse is no longer on GameObject.");
     }
 
-   /* void TraiterMessagePot(OSCMessage message)
+    void TraiterMessagePot(OSCMessage message)
     {
 
         /// Validez qu’il y a bien le nombre attendu d’arguments (1 dans l’exemple) :
@@ -118,17 +122,9 @@ public class OscProcess : MonoBehaviour
            ((float)valeur - betaInMin) / (betaInMax - betaInMin) * (betaOutMax - betaOutMin) + betaOutMin
         );
 
-        if (ajustee < 0)
-        {
-            Debug.Log("Position Négative");
-        }
 
-        if (ajustee > 0)
-        {
-            Debug.Log("Position Positive");
-        }
-    }*/
 
+    }
     void TraiterMessageBut0(OSCMessage message)
     {
 
@@ -159,10 +155,10 @@ public class OscProcess : MonoBehaviour
         // TRAITER LA VALEUR ICI !
         if (valeur == 1)
         {
-            Debug.Log("You have clicked the button!");
+            Debug.Log("you clicked!");
+            x.ClickAt(curseur.transform.localPosition.x, curseur.transform.localPosition.y); // not sure yet if it works or how to make it work
         }
     }
-
 
 
 }
