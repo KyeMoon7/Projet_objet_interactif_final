@@ -38,25 +38,24 @@ public class GameManager : MonoBehaviour
     void Update()
     {
 
-        bool allDisableEnabled = true;
+        bool allEnabled = true;
 
         foreach (GameObject obj in objectsToCheck)
         {
-            if (obj == null || obj.activeInHierarchy)
+            if (obj == null || !obj.activeInHierarchy)
             {
-                allDisableEnabled = false;
+                allEnabled = false;
 
                 break;
 
             }
         }
 
-        if (allDisableEnabled && !animationPlayed)
+        if (allEnabled && !animationPlayed)
         {
             Debug.Log("Got to animate!");
             if (animator != null)
             {
-
                 animator.SetTrigger(animationTriggerName);
                 Debug.Log("Animating!");
                 animationPlayed = true;
